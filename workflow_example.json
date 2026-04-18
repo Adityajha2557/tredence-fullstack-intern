@@ -1,0 +1,50 @@
+{
+  "nodes": [
+    {
+      "id": "node_1",
+      "type": "startNode",
+      "position": { "x": 260, "y": 60 },
+      "data": { "label": "HR Onboarding", "meta": { "department": "Engineering", "location": "Bangalore" } }
+    },
+    {
+      "id": "node_2",
+      "type": "taskNode",
+      "position": { "x": 260, "y": 200 },
+      "data": {
+        "label": "Collect Documents",
+        "assignee": "HR Admin",
+        "description": "Gather all required onboarding documents from the new employee",
+        "dueDate": "2025-08-01",
+        "customFields": { "priority": "high", "team": "backend" }
+      }
+    },
+    {
+      "id": "node_3",
+      "type": "approvalNode",
+      "position": { "x": 260, "y": 360 },
+      "data": { "label": "Manager Approval", "approverRole": "Manager", "autoThreshold": 80 }
+    },
+    {
+      "id": "node_4",
+      "type": "autoNode",
+      "position": { "x": 260, "y": 520 },
+      "data": {
+        "label": "Send Welcome Email",
+        "action": "send_email",
+        "params": { "to": "employee@company.com", "subject": "Welcome to Tredence!", "body": "We are excited to have you on board." }
+      }
+    },
+    {
+      "id": "node_5",
+      "type": "endNode",
+      "position": { "x": 260, "y": 680 },
+      "data": { "label": "Onboarding Complete", "endMessage": "Employee successfully onboarded.", "summary": true }
+    }
+  ],
+  "edges": [
+    { "id": "e1-2", "source": "node_1", "target": "node_2", "animated": true },
+    { "id": "e2-3", "source": "node_2", "target": "node_3", "animated": true },
+    { "id": "e3-4", "source": "node_3", "target": "node_4", "animated": true },
+    { "id": "e4-5", "source": "node_4", "target": "node_5", "animated": true }
+  ]
+}
